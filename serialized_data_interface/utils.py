@@ -76,7 +76,7 @@ def get_schema(schema):
 def _get_schema_response_from_remote(url: str) -> requests.Response:
     """Returns a schema response object from a remote location, observing proxy settings.
 
-    Raises for status if unsuccessful.
+    Uses a ten-second connect and read timeout and raises for unsuccessful status codes.
 
     proxy settings for each of http, https, and no_proxy are inferred from environment variables
     in the order:
@@ -90,7 +90,7 @@ def _get_schema_response_from_remote(url: str) -> requests.Response:
         requests.Response: Schema as a Response object
     """
     proxies = _get_proxy_settings_from_env()
-    response = requests.get(url=url, proxies=proxies)
+    response = requests.get(url=url, proxies=proxies, timeout=10)
     response.raise_for_status()
     return response
 

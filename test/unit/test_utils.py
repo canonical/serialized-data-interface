@@ -105,4 +105,4 @@ def test_get_proxy_settings_from_env(env_dict, expected_proxies):
         ):
             url = ""
             _get_schema_response_from_remote(url)
-            requests.get.assert_called_with(url=url, proxies=expected_proxies)
+            requests.get.assert_called_with(url=url, proxies=expected_proxies, timeout=10)
